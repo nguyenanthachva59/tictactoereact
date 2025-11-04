@@ -1,0 +1,35 @@
+.wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0.95;
+  mix-blend-mode: screen;
+}
+
+.light .canvas {
+  /* in light mode use multiply blending for better contrast */
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+
+.light.wrapper {
+  background: linear-gradient(45deg, #f5f7fa, #e8ecf2);
+}
+
+.wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px circle at 15% 20%, rgba(30,136,229,0.12), transparent 12%, rgba(50,60,90,0.04));
+  pointer-events: none;
+}
